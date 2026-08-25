@@ -111,6 +111,46 @@ def process(req, rdate=None):
         print(f"  [API fallback used: {type(e).__name__}]")
     return resp
 
+
+orchestrator_agent = Agent('openai:gpt-4o-mini', system_prompt=(
+    "You are the Sales Orchestrator for Munder Difflin Paper Co. "
+    "For each customer order, plan the inventory check, pricing, and sales steps. "
+    "Specify which items need verification, quoting, and finalization."))
+
+def process_request_with_orchestrator(request: str, request_date: str = None) -> str:
+    if not request_date: request_date = datetime.now().strftime("%m/%d/%y")
+    db_date = to_db(request_date)
+    # Orchestrator creates workflow plan
+    plan = orchestrator_agent.run_sync(
+        f"Create a workflow plan for this paper supply order:\n{request}").output
+    # Python: safe inventory and status logic
+    inventory = get_all_inventory(db_date)
+    items = get_items(request)
+    available, rejected = chk(items, inventory)
+    report = mk_rpt(available, rejected)
+    status = "REJECTED" if not available else "PARTIAL" if rejected else "FULFILLED"
+    # Worker agents: inventory summary, quote, response
+    inv_summary = inv_agent.run_sync(
+        f"Orchestrator plan: {plan}\nAvailability:\n{report}\nSummarize briefly.").output
+    quote = quote_agent.run_sync(
+        f"Quote available items only:\n{report}\nEnd: GRAND TOTAL: $X.XX").output if available else "No items to quote."
+    # Python: record transactions deterministically
+    txn_ids = []
+    for a in available:
+        total = round(a["qty"] * price(a["item"]) * (1 - disc(a["qty"])), 2)
+        try:
+            tid = create_transaction(a["item"], "sales", a["qty"], total, db_date)
+            txn_ids.append(f"TXN-{tid}")
+        except: pass
+    # Response agent finalizes customer-facing message
+    resp = resp_agent.run_sync(
+        f"STATUS: {status}\nInventory summary: {inv_summary}\n"
+        f"Quote:\n{quote}\nTransactions: {txn_ids}\nRejected items: {rejected}\n"
+        f"Begin with: STATUS: {status}").output
+    if f"STATUS: {status}" not in resp.upper() and f"STATUS:{status}" not in resp.upper():
+        resp = f"STATUS: {status}\n\n{resp}"
+    return resp
+
 def main():
     print("="*65)
     print("  MUNDER DIFFLIN PAPER CO. — MULTI-AGENT SYSTEM TEST")
@@ -124,7 +164,7 @@ def main():
     for idx,row in df.iterrows():
         print(f"\nReq {idx+1:02}/{len(df)}|{row['job']}|{row['event']}")
         print(f"  {str(row['request'])[:80]}...")
-        resp=process(row["request"],row["request_date"])
+        resp=process_request_with_orchestrator(row["request"],row["request_date"])
         ru=resp.upper()
         st=("REJECTED" if "STATUS: REJECTED" in ru or "STATUS:REJECTED" in ru else
             "PARTIAL"  if "STATUS: PARTIAL"  in ru or "STATUS:PARTIAL"  in ru else "FULFILLED")
