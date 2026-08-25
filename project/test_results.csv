@@ -1,0 +1,482 @@
+job,need_size,event,request,request_date,status,response
+office manager,small,ceremony,"I would like to request the following paper supplies for the ceremony: 
+
+- 200 sheets of A4 glossy paper
+- 100 sheets of heavy cardstock (white)
+- 100 sheets of colored paper (assorted colors)
+
+I need these supplies delivered by April 15, 2025. Thank you.",04/01/25,FULFILLED,"**STATUS: FULFILLED**
+
+Thank you for your order. Below is the confirmation of the items requested for the ceremony:
+
+- 200 sheets of A4 glossy paper
+- 100 sheets of heavy cardstock (white)
+- 100 sheets of colored paper (assorted colors)
+
+---
+
+**Quote Date:** 04/01/25
+
+| Item             | Qty | Unit$ | Disc% | Net$ | LineTotal |
+|------------------|-----|-------|-------|------|-----------|
+| Colored paper    | 100 | $0.50 | 0%    | $0.50| $50.00    |
+| Cardstock        | 100 | $0.75 | 0%    | $0.75| $75.00    |
+| Glossy paper     | 100 | $1.00 | 0%    | $1.00| $100.00   |
+| A4 paper         | 200 | $0.25 | 0%    | $0.25| $50.00    |
+
+---
+
+**Subtotal:** $275.00  
+**Discount:** 0%  
+**TOTAL ORDER AMOUNT:** $275.00  
+
+---
+
+If you have any further questions or need additional items, please do not hesitate to reach out.
+
+Thank you for choosing Munder Difflin!"
+hotel manager,small,parade,"I would like to place an order for 500 sheets of colorful poster paper, 300 roll of streamers, and 200 balloons for the parade. Please deliver the supplies by April 15, 2025. Thank you.",04/03/25,PARTIAL,"**STATUS: PARTIAL**
+
+Thank you for your order. Below is the confirmation for the available items.
+
+### Confirmed Items
+| Item                       | Qty | Unit$ | Disc% | Net$  | Line Total  |
+|----------------------------|-----|------|-------|-------|------------|
+| Large poster paper (24x36) | 300 | 0.50 | 10%   | 0.45  | $135.00    |
+| Colored paper              | 500 | 0.20 | 5%    | 0.19  | $95.00     |
+
+### Summary:
+- **Large poster paper (24x36 inches)**:  
+  - **Unit Price**: $0.50  
+  - **Discount**: 10%  
+  - **Net Price**: $0.45  
+  - **Line Total**: $135.00  
+
+- **Colored paper**:  
+  - **Unit Price**: $0.20  
+  - **Discount**: 5%  
+  - **Net Price**: $0.19  
+  - **Line Total**: $95.00  
+
+### TOTAL ORDER AMOUNT: $230.00
+
+Please note that the quantities for the streamers and balloons were not available in our catalog. If you have any further requests or need adjustments to this order, please let us know.
+
+Thank you for choosing Munder Difflin!
+
+Best regards,  
+[Your Name]  
+Operations Manager  
+Munder Difflin  "
+school board resouorce manager,large,conference,"I need to order 10,000 sheets of A4 paper, 5,000 sheets of A3 paper, and 500 reams of printer paper. The supplies must be delivered by April 15, 2025, for our upcoming conference. Please confirm the order and delivery schedule.",04/04/25,PARTIAL,"**STATUS: PARTIAL**
+
+Dear [Customer's Name],
+
+Thank you for your order. Below are the details regarding your requested items:
+
+- **A4 Paper**: 72 sheets available 
+- **A3 Paper**: Not currently available
+- **Printer Paper**: 500 reams (not listed, please confirm if you still need)
+
+Due to the limited stock, we can only fulfill the order for A4 paper at this time. 
+
+**Order Summary:**
+- A4 Paper: 72 sheets
+  - Unit Price: $0.10
+  - Line Total: $7.20
+
+Please let us know if you would like to adjust your order or if you still require the A3 paper and the printer paper. 
+
+**TOTAL ORDER AMOUNT: $7.20**
+
+Best regards,
+
+[Your Name]  
+Operations Manager  
+Munder Difflin  
+[Your Contact Information]  "
+non-profit director,small,reception,"I need 500 sheets of high-quality, recycled cardstock in various colors for our reception, along with 250 sheets of A4 size printer paper. I need the order delivered by April 15, 2025.",04/05/25,PARTIAL,"Subject: Order Confirmation - TXN-27
+
+STATUS: PARTIAL
+
+Dear [Customer Name],
+
+Thank you for your order. Please find the details below:
+
+**Items Ordered:**
+- Cardstock (various colors) | Quantity: 495 sheets
+- A4 Size Printer Paper | Quantity: 250 sheets (Currently Out of Stock)
+
+**Quote Summary:**
+```
+Item         | Qty | Unit$ | Disc% | Net$ | LineTotal
+Cardstock    | 495 | $1.00 | 5%    | $0.95| $470.25
+```
+
+**TOTAL ORDER AMOUNT:** $470.25
+
+Please note that your order for the A4 size printer paper will be backordered and fulfilled as soon as it is available. We expect to update you on its status shortly.
+
+If you have any questions or need further assistance, please feel free to reach out.
+
+Best regards,
+
+[Your Name]  
+Operations Manager  
+Munder Difflin  
+[Your Contact Information]  "
+school teacher,medium,party,"I would like to place an order for 500 sheets of 8.5""x11"" colored paper, 300 sheets of cardstock in various colors, and 200 rolls of decorative washi tape. I need these supplies delivered by April 15, 2025, for an upcoming party. Thank you!",04/05/25,PARTIAL,"**ORDER CONFIRMATION**
+
+STATUS: PARTIAL
+
+Thank you for your order. Below is a summary of the items requested and their current availability:
+
+**Items:**
+- **Colored Paper** (8.5""x11"", assorted colors)
+  - **Qty:** 188 sheets
+  - **Unit Price:** $200 each
+  - **Discount:** 5%
+  - **Net Total:** $950.00
+
+- **Cardstock** (various colors)
+  - **Qty:** 0 sheets (currently out of stock)
+  
+- **Decorative Washi Tape**
+  - **Qty:** 200 rolls
+  - **Unit Price:** [To be determined]
+  - **Net Total:** [To be calculated based on your specifications]
+
+Please note that the total for the ordered colored paper is included. The cardstock is out of stock, and we are unable to fulfill this part of your order at this time.
+
+**TOTAL ORDER AMOUNT:** $950.00
+
+If you have any questions or would like to modify your order, please let us know. Thank you for choosing Munder Difflin!
+
+Best regards,
+
+[Your Name]  
+Operations Manager  
+Munder Difflin"
+school teacher,small,assembly,"I would like to order 500 sheets of colorful construction paper, 300 sheets of white printer paper, and 200 sheets of cardstock in various colors. We need these supplies delivered by April 15, 2025, for our upcoming assembly.",04/06/25,PARTIAL,"**STATUS: PARTIAL**
+
+Dear [Customer Name],
+
+Thank you for your order. Below is the confirmation detailing the items currently available and their respective quantities:
+
+| Item                  | Qty | Unit Price | Line Total |
+|-----------------------|-----|-------------|------------|
+| Colored paper         | 183 | $0.50       | $91.50     |
+
+**Items Not Available:**
+- Construction paper: 500 sheets (currently out of stock)
+- White printer paper: 300 sheets (currently out of stock)
+- Cardstock: 200 sheets (currently out of stock)
+
+Your total order amount is as follows:
+
+**TOTAL ORDER AMOUNT: $91.50**
+
+Please note that the items listed as unavailable will need to be reordered at a later date. If you have any questions or need further assistance, feel free to reach out.
+
+Best regards,
+
+[Your Name]  
+Operations Manager  
+Munder Difflin  
+Txns: TXN-29"
+business owner,large,exhibition,"I would like to place a large order for various types of paper supplies for our upcoming exhibition. We need the following items:
+
+- 500 sheets of glossy A4 paper
+- 1000 sheets of matte A3 paper
+- 300 poster boards (24"" x 36"")
+- 200 sheets of heavyweight cardstock
+
+We need these supplies delivered by April 15, 2025. Thank you.",04/07/25,PARTIAL,"**Order Confirmation**
+
+STATUS: PARTIAL
+
+Thank you for your order. Below is the summary of the available items based on your request:
+
+| Item                                | Qty | Unit$ | Disc% | Net$   | LineTotal  |
+|-------------------------------------|-----|-------|-------|--------|------------|
+| Glossy paper                        | 487 | $1.00 | 0%    | $1.00  | $487.00    |
+| Large poster paper (24x36 inches)  | 300 | $2.00 | 5%    | $1.90  | $570.00    |
+
+**Calculations:**
+- **Glossy paper**: 
+  - Line Total: 487 x $1.00 = $487.00
+- **Large poster paper**:
+  - Line Total: 300 x $1.90 = $570.00
+
+**GRAND TOTAL: $1,057.00**
+
+Please note that the quantities for A4 paper and A3 paper are currently not available. If you would like to proceed with this partial order or discuss alternatives, please let us know.
+
+Thank you for choosing Munder Difflin!
+
+Best regards,
+
+[Your Name]  
+Operations Manager  
+Munder Difflin  "
+school board resouorce manager,large,ceremony,"I would like to place a large order for the following paper supplies for an upcoming ceremony: 
+
+- 500 sheets of A4 glossy paper 
+- 1000 sheets of A4 matte paper 
+- 2000 sheets of A5 colored paper 
+- 3000 sheets of A4 recycled paper 
+
+Please ensure delivery by April 15, 2025. Thank you.",04/07/25,REJECTED,"**STATUS: REJECTED**  
+
+Dear Customer,  
+
+Thank you for your recent order request. Unfortunately, we are unable to fulfill your order at this time due to the following availability issues:  
+
+- 500 sheets of A4 glossy paper: Out of stock  
+- 1000 sheets of A4 matte paper: Not in catalog  
+- 2000 sheets of A5 colored paper: Out of stock  
+
+We recommend reviewing your order and considering alternative products. Please let us know how you would like to proceed, and we would be happy to assist you further.  
+
+Thank you for your understanding.  
+
+Best regards,  
+[Your Name]  
+Operations Manager  
+Munder Difflin  "
+city hall clerk,small,reception,"I would like to place an order for the following paper supplies for the reception: 
+
+- 200 sheets of A4 white printer paper
+- 100 sheets of A3 glossy paper
+- 50 packets of 100% recycled kraft paper envelopes
+
+I need these supplies delivered by April 10, 2025. Thank you.",04/07/25,PARTIAL,"**STATUS: PARTIAL**
+
+Dear [Customer's Name],
+
+Thank you for your order. Below is the confirmation of your requested items along with their availability:
+
+- **200 sheets of A4 white printer paper** - Currently out of stock.
+- **100 sheets of A3 glossy paper** - Currently out of stock.
+- **50 packets of 100% recycled kraft paper** - 100 units available.
+
+Based on the available item, here’s your quote:
+
+| Item          | Qty | Unit$ | Disc% | Net$ | Line Total |
+|---------------|-----|-------|-------|------|------------|
+| Kraft paper   | 100 | 5.00  | 10%   | 4.50 | $450.00    |
+
+**TOTAL ORDER AMOUNT: $450.00**
+
+If you have any changes or additional requests, please let me know!
+
+Best regards,
+
+[Your Name]  
+Operations Manager  
+Munder Difflin  
+[Your Contact Information]  "
+business owner,medium,show,"I would like to place an order for 500 sheets of high-quality glossy paper and 300 sheets of sturdy cardstock for our upcoming show. We need the supplies delivered by April 15, 2025.",04/08/25,REJECTED,"STATUS: REJECTED
+
+**STATUS:** REJECTED
+
+**Request:** I would like to place an order for 500 sheets of high-quality glossy paper and 300 sheets of sturdy cardstock for our upcoming show. We need the supplies delivered by April 15, 2025.
+
+**Summary:** The availability report indicates that both cardstock and glossy paper are currently out of stock. Immediate action may be needed to restock these essential supplies. Unfortunately, we cannot fulfill your order at this time.
+
+**Quote:**  
+No items.
+
+**Txns:** None
+
+**Total Order Amount:** $0.00
+
+For further assistance or to explore alternative products, please feel free to reach out. Thank you for your understanding."
+event manager,small,exhibition,"I would like to order 500 sheets of A3 glossy paper and 300 sheets of A4 matte paper for our exhibition. The supplies are needed by April 15, 2025. Thank you.",04/08/25,REJECTED,"STATUS: REJECTED
+
+Thank you for your order request. Unfortunately, we cannot fulfill your order at this time due to the following reasons:
+
+- A3 glossy paper is not available in our catalog.
+- A4 matte paper is currently out of stock.
+- Both glossy and A4 paper types are unavailable for order.
+
+We appreciate your understanding and encourage you to reach out for alternative products or any further assistance.
+
+TOTAL ORDER AMOUNT: $0.00"
+city hall clerk,small,party,"I would like to order 200 sheets of colorful cardstock, 500 sheets of standard printer paper, and 100 paper napkins for our upcoming party. Please deliver these supplies by April 15, 2025.",04/08/25,REJECTED,"**STATUS: REJECTED**
+
+Thank you for your recent order request. Unfortunately, we are unable to fulfill your order at this time due to the following reasons:
+
+- Both napkins and paper napkins are not listed in our catalog.
+- Cardstock, A4 paper, and colored paper are currently out of stock.
+
+Regrettably, there are no available products in the specified categories.
+
+If you have any alternative items you would like to consider or if you'd like assistance with a different order, please feel free to reach out.
+
+Total Order Amount: $0.00"
+school principal,small,gathering,"I would like to order 500 sheets of A4 printing paper and 200 sheets of cardstock for our upcoming gathering. Please deliver the supplies by April 10, 2025.",04/08/25,REJECTED,"**STATUS: REJECTED**
+
+Thank you for your order request. Unfortunately, we are unable to fulfill it at this time due to stock limitations. 
+
+**Items Requested:**
+- 500 sheets of A4 printing paper
+- 200 sheets of cardstock
+
+We anticipate replenishing our inventory soon, and we encourage you to check back later for availability. 
+
+**TOTAL ORDER AMOUNT: $0.00**  
+
+If you have any questions or need further assistance, please do not hesitate to contact us."
+city hall clerk,large,performance,"I would like to place a large order for high-quality paper supplies for our upcoming performance. We need 5,000 sheets of A4 paper, 2,000 sheets of poster paper in various colors, and 500 sheets of cardstock. Please deliver these supplies by April 15, 2025. Thank you.",04/09/25,PARTIAL,"**ORDER CONFIRMATION**
+
+STATUS: PARTIAL
+
+Thank you for your order. Below is a summary of the items requested and their availability:
+
+| Item                          | Qty  | Status       |
+|-------------------------------|------|--------------|
+| A4 Paper                      | 5,000| Out of Stock |
+| Poster Paper (various colors) | 2,000| Out of Stock |
+| Large Poster Paper (24x36)    | 1,901| Available    |
+
+Please note that while we currently have high availability for large poster paper, both A4 paper and poster paper in various colors are out of stock at this time.
+
+**Total Order Amount: $20.00**
+
+We appreciate your understanding and will notify you once the out-of-stock items become available. If you have any questions or need further assistance, please feel free to reach out.
+
+Best regards,
+
+[Your Name]  
+Operations Manager  
+Munder Difflin  "
+event manager,large,demonstration,"I would like to place a large order for high-quality paper supplies for our upcoming demonstration. Please provide the following:
+
+- 10,000 sheets of A4 white paper
+- 5,000 sheets of A3 colored paper (assorted colors)
+- 500 reams of cardboard for signage
+
+I need these supplies delivered by April 15, 2025. Thank you.",04/12/25,REJECTED,"**STATUS: REJECTED**
+
+Thank you for your interest in ordering paper supplies. Unfortunately, we are unable to fulfill your request at this time due to the following items being out of stock:
+
+- 10,000 sheets of A4 white paper
+- 5,000 sheets of A3 colored paper
+
+Immediate replenishment is necessary to meet inventory demands, and we encourage you to check back with us soon for availability.
+
+**TOTAL ORDER AMOUNT: $0.00**"
+school teacher,small,assembly,"I would like to place an order for 500 sheets of A4 printer paper, 200 sheets of colorful construction paper, and 100 sheets of poster board. I need these supplies delivered by April 15, 2025, in time for our assembly event.",04/13/25,REJECTED,"**STATUS: REJECTED**  
+
+Thank you for your order request. However, we are unable to fulfill it at this time. Please see the details below:  
+
+**Requested Items:**  
+- 500 sheets of A4 printer paper  
+- 200 sheets of colorful construction paper  
+- 100 sheets of poster board  
+
+**Availability Status:**  
+- A4 printer paper: Out of stock  
+- Colorful construction paper: Not available in catalog  
+- Poster board: Out of stock  
+
+Immediate action is required to replenish our inventory for the requested items. We recommend reviewing your order or considering alternative products.  
+
+**TOTAL ORDER AMOUNT: $0.00**  
+
+Thank you for your understanding. Please let us know if there's anything else we can assist you with.  
+"
+restaurant manager,medium,reception,"I would like to place a medium order for the following paper supplies for our upcoming reception:
+
+- 1000 sheets of A4 white printer paper
+- 500 sheets of A3 colored paper (assorted colors)
+- 2000 table napkins (white)
+- 1000 paper cups (biodegradable)
+- 500 paper plates (biodegradable)
+
+I need these supplies delivered by April 15, 2025. Thank you.",04/14/25,REJECTED,"**STATUS: REJECTED**
+
+Thank you for your order request for paper supplies for your upcoming reception. Unfortunately, we regret to inform you that there are several issues regarding item availability:
+
+- **1000 sheets of A4 white printer paper:** Currently out of stock
+- **500 sheets of A3 colored paper (assorted colors):** Currently out of stock
+- **2000 tabs:** Availability cannot be confirmed, as there are gaps in inventory.
+
+Given these shortages, we are unable to fulfill any part of your order at this time.
+
+**TOTAL ORDER AMOUNT: $0.00** 
+
+Please let us know if you would like to discuss alternative products or adjust your order. Thank you for your understanding."
+office manager,medium,ceremony,"I would like to place a medium order for the following paper supplies for our upcoming ceremony: 500 sheets of high-quality white cardstock, 1000 sheets of standard printing paper, and 200 sheets of colored paper in assorted colors. I need these supplies delivered by April 15, 2025.",04/14/25,REJECTED,"**STATUS: REJECTED**
+
+Dear [Customer Name],
+
+Thank you for your order request. Unfortunately, we are unable to fulfill your order at this time due to the unavailability of certain items. Below is a summary of your request:
+
+- 500 sheets of high-quality white cardstock
+- 1000 sheets of standard printing paper
+- 200 sheets of colored paper
+
+We currently have no stock of colored paper, cardstock, or A4 paper. Immediate action may be needed to replenish these items to ensure continued inventory coverage.
+
+If you would like to adjust your order or explore alternative products, please do not hesitate to reach out. 
+
+Thank you for your understanding.
+
+Best regards,  
+[Your Name]  
+Munder Difflin Operations Manager  
+Total Order Amount: $0.00"
+city hall clerk,medium,exhibition,"Dear [Manufacturer's Name],
+
+I would like to place an order for the following paper supplies for our upcoming exhibition:
+
+- 2000 sheets of A4 glossy paper
+- 1500 sheets of A3 matte paper
+- 1000 sheets of cardstock in assorted colors
+
+We need the supplies delivered by April 20, 2025.
+
+Thank you!",04/15/25,REJECTED,"**STATUS: REJECTED**
+
+Dear [Manufacturer's Name],
+
+Thank you for your recent order request. Unfortunately, we are unable to fulfill your order at this time due to inventory constraints.
+
+**Requested Items:**
+- 2000 sheets of A4 glossy paper: **Out of Stock**
+- 1500 sheets of A3 matte paper: **Not Available**
+- 1000 sheets: **Incomplete Item Specification**
+
+As a result, we cannot process your order.
+
+We recommend checking our product catalog periodically for updates on availability or consider alternative items that may meet your needs. 
+
+Thank you for your understanding.
+
+Best regards,
+
+[Your Name]  
+Operations Manager  
+Munder Difflin  "
+restaurant manager,large,concert,"I would like to place a large order for the following paper supplies for our upcoming concert: 5,000 flyers, 2,000 posters, and 10,000 tickets. We need these items delivered by May 15, 2025, to ensure adequate time for distribution and promotion. Thank you!",04/17/25,REJECTED,"**STATUS: REJECTED**
+
+Dear [Customer's Name],
+
+Thank you for your recent order request for paper supplies for your upcoming concert. Unfortunately, we are unable to fulfill your order at this time due to the unavailability of the requested items.
+
+**Requested Items:**
+- 5,000 Flyers: Not available
+- 2,000 Posters: Large poster paper (24x36 inches) is out of stock
+- 10,000 Tickets: Not available
+
+We apologize for any inconvenience this may cause. If you have alternative items or quantities in mind, please do not hesitate to reach out, and we would be happy to assist you.
+
+Thank you for considering Munder Difflin for your paper supply needs.
+
+Best regards,
+
+[Your Name]  
+Operations Manager  
+Munder Difflin"
