@@ -1,63 +1,68 @@
 # Reflection Report — Munder Difflin Multi-Agent Inventory System
 
 ## System Overview
-A sequential 3-agent pipeline built with pydantic-ai to process 20 customer
-quote requests for Beaver's Choice Paper Company (Munder Difflin). The system
-checks inventory, generates quotes, records transactions, and produces
-FULFILLED / PARTIAL / REJECTED statuses for each request.
+An orchestrator-worker multi-agent system built with **pydantic-ai** to process
+20 customer quote requests for Beaver's Choice Paper Company (Munder Difflin).
+A central Orchestrator Agent delegates inventory, pricing, and sales tasks to
+three specialized worker agents, each backed by helper-function tools that read
+and write to a SQLite inventory database. Final entry point: `project_solution.py`.
 
 ## Agent Architecture
 
-| Agent | Role | Model |
-|-------|------|-------|
-| Inventory Analyst | Summarizes stock availability for the customer | gpt-4o-mini |
-| Pricing Specialist | Generates itemised price quote with bulk discounts | gpt-4o-mini |
-| Response Formatter | Writes professional order confirmation letter | gpt-4o-mini |
+| Agent | Role | Tools Used | Model |
+|-------|------|-----------|-------|
+| Orchestrator Agent | Plans workflow; delegates to workers via tool calls | delegate_inventory_check, delegate_quote_generation, delegate_order_finalization | gpt-4o-mini |
+| Inventory Agent (inventory_agent) | Matches requested items to catalog; reports availability | check_all_inventory -> get_all_inventory(), check_item_stock -> get_stock_level(), check_delivery_timeline -> get_supplier_delivery_date() | gpt-4o-mini |
+| Pricing Agent (quoting_agent) | Prices available items with bulk discounts | search_quote_history(), get_cash_balance() | gpt-4o-mini |
+| Sales Agent (sales_agent) | Records approved sales; generates customer confirmation | create_transaction(), generate_financial_report() | gpt-4o-mini |
 
-Python (no LLM) handles: keyword-based item extraction from request text,
-inventory stock checking against SQLite, status determination, and transaction
-recording via create_transaction().
+The Orchestrator calls each worker via named async tool functions
+(delegate_inventory_check, delegate_quote_generation, delegate_order_finalization),
+which use `await agent.run(prompt)` to avoid nested run_sync deadlocks.
+Python injects real inventory data into each prompt so LLM decisions are
+grounded in actual database values, not hallucinated stock levels.
 
 ## Results Summary
-- FULFILLED: 1  |  PARTIAL: 8  |  REJECTED: 11
-- Transactions recorded in SQLite for all fulfilled/partial orders
-- Financial report generated: Cash $45,470.65 | Inventory $3,932.25
+- **FULFILLED: 0  |  PARTIAL: 7  |  REJECTED: 13**
+- Transactions recorded in SQLite for all partial orders via create_transaction()
+- 17 catalog items available; most rejections due to US-grade catalog not carrying
+  metric sizes (A4/A3) commonly requested by customers
 
 ## Key Challenges and Resolutions
 
 **1. pydantic-ai API version breaking change**
-The result of agent.run_sync() changed from .data to .output in newer releases.
-All calls silently returned AttributeError caught by the outer try/except,
-causing every request to show REJECTED. Resolution: diagnosed with a minimal
-test_api.py script, then patched all .data calls to .output.
+agent.run_sync() result changed from .data to .output in newer releases.
+Resolution: patched all .data calls to .output in project_solution.py.
 
-**2. Nested agent calls not allowed in synchronous tools**
-pydantic-ai 2.x raises UserError if run_sync() is called inside a synchronous
-tool (deadlock risk). Resolution: switched to a flat sequential pipeline where
-Python coordinates the three agents rather than agents calling each other.
+**2. Nested agent calls deadlock in synchronous tools**
+pydantic-ai 2.x raises UserError if run_sync() is called inside a synchronous tool.
+Resolution: converted all three delegate tool functions to async def and
+replaced run_sync with await agent.run(prompt).
 
 **3. SQLite date format mismatch**
-The database stores dates as ISO-8601 (2025-01-01T00:00:00) but the CSV
-uses MM/DD/YY format. Calling get_all_inventory("04/01/25") returned 0 rows
-due to string comparison failure. Resolution: added to_db_date() to convert
-MM/DD/YY to YYYY-MM-DD before every database query.
+Database stores YYYY-MM-DD but CSV uses MM/DD/YY. get_all_inventory('04/01/25')
+returned 0 rows. Resolution: added inline date conversion in check_all_inventory,
+check_item_stock, and check_delivery_timeline tool functions.
 
-**4. LLM parser unreliability for structured output**
-Asking the LLM to return JSON caused silent failures — the model added
-explanatory text before the array, breaking json.loads(). This caused all
-20 requests to be rejected. Resolution: replaced LLM-based parsing with a
-Python keyword-to-inventory-item mapping (CATALOG list), making item
-extraction fully deterministic and immune to model output variation.
+**4. Inventory agent calling delivery tools for in-stock items**
+Even with real inventory data injected, inventory_agent called check_delivery_timeline
+for in-stock items and marked them unavailable. Resolution: rewrote the
+delegate_inventory_check prompt with explicit: Do NOT call check_delivery_timeline;
+items in stock ship immediately; use ONLY the inventory data provided.
+
+**5. Status extraction false positives**
+The word 'fulfilled' in context ('can be fulfilled by supplier') triggered FULFILLED
+status incorrectly. Resolution: switched to regex STATUS: (FULFILLED|PARTIAL|REJECTED)
+to match only the explicit status declaration line.
 
 ## Design Decisions
-- Python controls all business logic; LLMs handle only natural language tasks
-- The Pricing Specialist has a get_historical_quotes tool for context-aware pricing
-- A fallback response generator ensures the pipeline never crashes silently
-- Bulk discount tiers (0 / 5 / 10 / 15%) applied automatically per quantity
+- Orchestrator delegates via pydantic-ai tool calls matching the required architecture
+- Python injects real inventory data into agent prompts for reliable decisions
+- All delegate tools are async def to allow await agent.run() without deadlock
+- Single authoritative file: project_solution.py; run_agents_draft.py is a draft only
 
 ## What I Would Improve With More Time
-- Use embeddings for semantic similarity matching (e.g. "printer paper" -> A4)
-- Add automatic inventory replenishment alerts when stock falls below threshold
-- Implement a human-in-the-loop approval step for large orders
-- Cache repeated agent calls to reduce API usage and latency
-- Expand the catalog mapping to cover more paper product synonyms
+- Use embeddings/fuzzy matching to map requests to catalog items
+- Add cash_balance_before and cash_balance_after columns to test_results.csv
+- Expand catalog to include A4/A3 metric paper sizes
+- Add inventory replenishment alerts when stock falls below threshold

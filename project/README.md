@@ -92,3 +92,12 @@ Make sure to submit the following files:
 4. Outputs from your test run (like `test_results.csv`)
 
 ---
+## Running the Final Implementation
+
+Final entry point: project_solution.py
+
+    pip install pydantic-ai
+    python3 project/project_solution.py
+
+This processes all 20 requests from quote_requests_sample.csv and writes
+results to test_results.csv. The file run_agents_draft.py is an earlier draft.

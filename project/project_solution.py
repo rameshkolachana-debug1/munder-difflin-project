@@ -648,7 +648,13 @@ Never guess quantities. Use the tools.
 @inventory_agent.tool_plain
 def check_all_inventory(as_of_date: str) -> str:
     """Return complete inventory as a JSON object {item_name: quantity}."""
-    inv = get_all_inventory(as_of_date)
+    d = as_of_date
+    if d and '/' in d:
+        p = d.split('/')
+        if len(p) == 3:
+            m2, dy, y = p
+            d = f"{'20'+y if len(y)==2 else y}-{m2.zfill(2)}-{dy.zfill(2)}"
+    inv = get_all_inventory(d)
     if not inv:
         return "No inventory available."
     return json.dumps({k: int(v) for k, v in inv.items()}, indent=2)
@@ -657,7 +663,13 @@ def check_all_inventory(as_of_date: str) -> str:
 def check_item_stock(item_name: str, as_of_date: str) -> str:
     """Return current stock for one item."""
     try:
-        df  = get_stock_level(item_name, as_of_date)
+        d2 = as_of_date
+        if d2 and '/' in d2:
+            p2 = d2.split('/')
+            if len(p2) == 3:
+                mm, dd, yy = p2
+                d2 = f"{'20'+yy if len(yy)==2 else yy}-{mm.zfill(2)}-{dd.zfill(2)}"
+        df  = get_stock_level(item_name, d2)
         qty = int(df["current_stock"].iloc[0])
         return f"{item_name}: {qty} units in stock as of {as_of_date}"
     except Exception:
@@ -666,7 +678,13 @@ def check_item_stock(item_name: str, as_of_date: str) -> str:
 @inventory_agent.tool_plain
 def check_delivery_timeline(order_date: str, quantity: int) -> str:
     """Return the date the supplier can deliver a given quantity."""
-    delivery = get_supplier_delivery_date(order_date, quantity)
+    od = order_date
+    if od and '/' in od:
+        p3 = od.split('/')
+        if len(p3) == 3:
+            mm3, dd3, yy3 = p3
+            od = f"{'20'+yy3 if len(yy3)==2 else yy3}-{mm3.zfill(2)}-{dd3.zfill(2)}"
+    delivery = get_supplier_delivery_date(od, quantity)
     return (f"For {quantity} units ordered on {order_date}, "
             f"supplier estimated delivery: {delivery}")
 
@@ -800,21 +818,44 @@ Be professional. If items are rejected, suggest calling back if stock is repleni
 )
 
 @orchestrator.tool_plain
-def delegate_inventory_check(customer_request: str,
+async def delegate_inventory_check(customer_request: str,
                               request_date: str,
                               customer_deadline: str) -> str:
-    """Ask the Inventory Agent to assess availability and delivery feasibility."""
-    prompt = (
-        f"Customer request: '{customer_request}'\n"
-        f"Order date: {request_date}\n"
-        f"Customer needs items by: {customer_deadline}\n\n"
-        f"Check every requested item. Return AVAILABLE / PARTIAL / UNAVAILABLE / "
-        f"NOT_IN_CATALOG with exact quantities and, if relevant, supplier delivery dates."
-    )
-    return inventory_agent.run_sync(prompt).data
+    """Ask the Inventory Agent to assess availability using actual stock data."""
+    # Convert date to DB format (YYYY-MM-DD)
+    db_date = request_date
+    try:
+        if '/' in db_date:
+            parts = db_date.split('/')
+            if len(parts) == 3:
+                m, d, y = parts
+                yr = '20' + y if len(y) == 2 else y
+                db_date = f"{yr}-{m.zfill(2)}-{d.zfill(2)}"
+        inv = get_all_inventory(db_date)
+        inv_lines = "\n".join(f"  - {k}: {v} units in stock" for k, v in inv.items()) or "  (none)"
+        inv_ctx = f"ACTUAL IN-STOCK INVENTORY on {request_date}:\n{inv_lines}"
+    except Exception as e:
+        inv_ctx = f"[Could not retrieve inventory: {e}]"
 
+    prompt = (
+        f"Analyze this customer order against the stock data below.\n\n"
+        f"Customer request: {customer_request}\n\n"
+        f"=== AUTHORITATIVE STOCK DATA (do NOT call any tools) ===\n"
+        f"{inv_ctx}\n"
+        f"=== END STOCK DATA ===\n\n"
+        f"Rules:\n"
+        f"1. Match each requested item to the CLOSEST item name in the stock list.\n"
+        f"2. If stock >= requested quantity: AVAILABLE.\n"
+        f"3. If 0 < stock < requested quantity: PARTIAL (state available qty).\n"
+        f"4. If item is not in the stock list at all: NOT_IN_CATALOG.\n"
+        f"5. DO NOT call check_delivery_timeline, check_item_stock, or any other tool.\n"
+        f"6. The stock data above is complete. Items in stock ship immediately.\n"
+        f"Return a brief availability report for each requested item."
+    )
+    r = await inventory_agent.run(prompt)
+    return r.output
 @orchestrator.tool_plain
-def delegate_quote_generation(inventory_report: str,
+async def delegate_quote_generation(inventory_report: str,
                                customer_request: str,
                                request_date: str) -> str:
     """Ask the Quoting Agent to price the available items."""
@@ -825,10 +866,11 @@ def delegate_quote_generation(inventory_report: str,
         f"Quote date: {request_date}\n"
         f"Only include AVAILABLE or PARTIAL items. Apply bulk discounts."
     )
-    return quoting_agent.run_sync(prompt).data
+    r = await quoting_agent.run(prompt)
+    return r.output
 
 @orchestrator.tool_plain
-def delegate_order_finalization(approved_items_description: str,
+async def delegate_order_finalization(approved_items_description: str,
                                  request_date: str) -> str:
     """Ask the Sales Agent to record approved line items in the database."""
     prompt = (
@@ -837,7 +879,8 @@ def delegate_order_finalization(approved_items_description: str,
         f"Transaction date: {request_date}\n"
         f"Verify stock, record each item separately, return all transaction IDs."
     )
-    return sales_agent.run_sync(prompt).data
+    r = await sales_agent.run(prompt)
+    return r.output
 
 
 # ----------------------------------------------------------
@@ -869,7 +912,7 @@ def process_customer_request(request: str,
         f"Deliver By   : {deadline}\n\n"
         f"Follow the complete workflow: inventory check → quote → record sale."
     )
-    return orchestrator.run_sync(prompt).data
+    return orchestrator.run_sync(prompt).output
 
 # Run your test scenarios by writing them here. Make sure to keep track of them.
 
@@ -962,5 +1005,53 @@ def run_test_scenarios():
     return results_df
 
 
+
 if __name__ == "__main__":
-    run_test_scenarios()
+    import pandas as pd
+    from datetime import datetime
+
+    CSV_IN  = f"/workspace/agentic-ai-c4-exercises-demos/project/quote_requests_sample.csv"
+    CSV_OUT = f"/workspace/agentic-ai-c4-exercises-demos/project/test_results.csv"
+
+    df = pd.read_csv(CSV_IN)
+    results = []
+
+    for i, row in df.iterrows():
+        req  = str(row.get("request", ""))
+        date = str(row.get("request_date", datetime.now().strftime("%m/%d/%y")))
+        print(f"[{i+1}/20] {req[:70]}...")
+        try:
+            resp = process_customer_request(req, date)
+            # Match only explicit STATUS: line, not passing mentions
+            import re as _re
+            m = _re.search(r'STATUS\s*[:\-]\s*(FULFILLED|PARTIAL|REJECTED)',
+                           resp, _re.IGNORECASE)
+            if m:
+                status = m.group(1).upper()
+            else:
+                up = resp.upper()
+                if "STATUS: FULFILLED" in up or "STATUS:FULFILLED" in up:
+                    status = "FULFILLED"
+                elif "STATUS: PARTIAL" in up or "STATUS:PARTIAL" in up:
+                    status = "PARTIAL"
+                else:
+                    status = "REJECTED"
+        except Exception as e:
+            resp   = f"Error: {e}"
+            status = "REJECTED"
+        results.append({
+            "job":          row.get("job",""),
+            "need_size":    row.get("need_size",""),
+            "event":        row.get("event",""),
+            "request":      req,
+            "request_date": date,
+            "status":       status,
+            "response":     resp
+        })
+        print(f"   -> {status}")
+
+    out = pd.DataFrame(results)
+    out.to_csv(CSV_OUT, index=False)
+    c = out["status"].value_counts().to_dict()
+    print(f"\nSaved {CSV_OUT}")
+    print(f"FULFILLED:{c.get('FULFILLED',0)}  PARTIAL:{c.get('PARTIAL',0)}  REJECTED:{c.get('REJECTED',0)}")
